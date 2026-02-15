@@ -1,0 +1,379 @@
+/* ARTHROTH PERSONAL WEBSITE - MAIN STYLE 
+   Theme: Dark Modern Minimalist
+*/
+/*Smooth Scrolling*/
+html {
+    scroll-behavior: smooth;
+}
+/* 1. RESET & VARIABLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif; /* */
+}
+
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --accent-color: #e74c3c; /* Warna Merah Aksen */
+    --text-color: #ffffff;
+    --text-muted: #888888;
+    --nav-height: 80px;
+}
+
+html {
+    scroll-behavior: smooth; /* */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 2. NAVIGATION (HEADER) */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 50px;
+    background: transparent;
+    z-index: 1000;
+    transition: all 0.4s ease; /* */
+}
+
+/* Efek saat scroll (ditambahkan via JS) */
+nav.scrolled {
+    background: rgba(18, 18, 18, 0.95);
+    padding: 15px 50px;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #333; /* */
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Mengumpulkan semua elemen ke arah kiri */
+    gap: 60px; /* Atur jarak ini sesuai keinginan Anda (misal: 40px - 80px) */
+    max-width: 1200px; /* Membatasi agar konten tidak terlalu ke pinggir layar lebar */
+    margin: 0 auto; /* Menengahkan container jika menggunakan max-width */
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px; /* Jarak antar menu: Home, About, dsb */
+    margin: 0; 
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-color);
+    border-bottom: 2px solid var(--accent-color); /* */
+}
+
+/* 3. HERO SECTION (FULL SCREEN) */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden; /* */
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4); /* Menggelapkan gambar agar teks terbaca */
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* 4. BUTTONS */
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block; /* */
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.4);
+}
+
+/* 5. CONTENT SECTIONS (CARDS) */
+.content-section {
+    padding: 100px 50px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    width: 350px;
+    border: 1px solid #333;
+    transition: 0.4s; /* */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5); /* */
+}
+
+/* 6. PROJECTS PAGE */
+.project-container {
+    padding: 120px 50px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.category-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 15px; /* */
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.project-item {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.project-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+/* 7. ABOUT & CONTACT PAGE */
+.about-container, .contact-container {
+    padding: 120px 50px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: var(--accent-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600; /* */
+}
+
+.contact-box {
+    background: var(--card-bg);
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px solid #333;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: #121212;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent-color); /* */
+}
+
+/* 8. FOOTER */
+footer {
+    background: #0a0a0a;
+    padding: 60px 50px 20px 50px;
+    border-top: 1px solid #222;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons .icon {
+    width: 40px;
+    height: 40px;
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    color: white;
+    border: 1px solid #333;
+    transition: 0.3s; /* */
+}
+
+.social-icons .icon:hover {
+    background: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a1a;
+    color: #555;
+    font-size: 0.85rem; /* */
+}
+
+/* 9. RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 10px 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr; /* */
+    }
+}
+
+/* --- PERBAIKAN RESPONSIF MOBILE --- */
+@media (max-width: 768px) {
+    /* 1. Navigasi: Memaksa Logo dan Menu berdekatan */
+    nav {
+        padding: 10px 15px !important; /* Perkecil padding atas bawah */
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: flex-start !important; /* Paksa semua ke kiri */
+        gap: 15px !important; /* Jarak antara Arthroth dan Home sangat rapat */
+    }
+
+    .logo {
+        font-size: 1rem !important; /* Logo lebih kecil */
+        white-space: nowrap; /* Jangan sampai pecah dua baris */
+    }
+
+    .nav-links {
+        gap: 8px !important; /* Jarak antar menu Home, About, dll dipersempit */
+    }
+
+    .nav-links a {
+        font-size: 0.7rem !important; /* Font menu kecil agar muat satu baris */
+    }
+
+    /* 2. Hero Section: Menyesuaikan judul agar tidak terpotong */
+    .hero-content h1 {
+        font-size: 1.6rem !important; /* Judul jauh lebih kecil untuk Surface Duo */
+        line-height: 1.2;
+        padding: 0 10px;
+    }
+
+    /* 3. Tentang Saya: Memberi jarak agar tidak tertutup Header */
+    .main-content {
+        padding-top: 80px !important; 
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .category-title {
+        font-size: 1.8rem !important;
+    }
+}
